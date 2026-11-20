@@ -20,10 +20,10 @@ layout, links, animation, and framework text remain unchanged.
 
 | Mode | Worker | Data | Refresh | GitHub secret |
 | --- | --- | --- | --- | --- |
-| `stage` | `github-profile-stage` | Synthetic aggregates in separate KV | Disabled, no cron | Absent |
+| `staging` | `github-profile-staging` | Synthetic aggregates in separate KV | Disabled, no cron | Absent |
 | `production` | `github-profile-prod` | Live aggregates | Hourly | Both read-only credentials required |
 
-`deploy/resources.json` must contain top-level `stage` and `production` objects,
+`deploy/resources.json` must contain top-level `staging` and `production` objects,
 each with a `namespaceId` for its existing KV namespace. The configuration rejects
 missing, malformed, or shared namespace IDs. IDs are configuration, not secrets.
 Only these two modes are accepted; preview deployments and preview URLs are
@@ -138,7 +138,7 @@ Run the focused tests and build explicitly for the intended environment:
 
 ```sh
 npm test
-npm run build:stage
+npm run build:staging
 npm run build:production
 PROFILE_WORKER_ARTIFACT=/absolute/path/to/frozen/bundle/index.js npm test
 ```
@@ -215,7 +215,7 @@ This section records the preparation checkpoint before production activation.
 
 - Both explicit modes have module SHA-256 `f874cbfb8fe8d01c77054b665bc9c90373caaf463751cfd65cb2d8c6fa599f2c`. Frozen candidates are under `.cloudflare/releases/2026-11-18-{stage,production}-f874cbfb8fe8`; build-date labels use UTC.
 - The new application gate passed **82 tests**, including the actual compiled workerd path, with zero failures/skips. Protected provisioning passed **33 tests**, including real anonymous-pipe transport, descendant termination, matching receipts, role binding, EOF/stop cancellation and shared expiry.
-- Stage is live at `https://github-profile-stage.afadesign.workers.dev/terminal.svg`, version `501aacb5-c683-462a-9af4-fb3160d2b118`. It has isolated synthetic counters and no credentials or cron. GET/HEAD, ETag, route/method handling and exact local SVG equality passed; see `deploy/verification-2026-11-19-stage.json`.
+- At this checkpoint, staging used `https://github-profile-stage.afadesign.workers.dev/terminal.svg` and version `501aacb5-c683-462a-9af4-fb3160d2b118`. It had isolated synthetic counters and no credentials or cron. GET/HEAD, ETag, route/method handling and exact local SVG equality passed. See `deploy/verification-2026-11-19-stage.json`.
 - Production code is uploaded at version `c9f3445a-c3d6-48c3-8cc5-314a8173eca0` with the same verified bytes. Activation is disabled: no secrets or schedule, refresh false, workers.dev and previews off, empty production KV. See `deploy/verification-2026-11-19-production-prepared.json`.
 - Automatic approval review blocked creation of the separate classic `read:user` census token pending explicit owner authorization. The existing all-owned Metadata-read PAT expires on 2026-12-18; the census form is prepared with the same expiration. No classic token was generated. README still points to the original static SVG.
 - The synthetic end-to-end transfer succeeded. All recipient processes stopped, and the temporary relay Worker/KV were deleted and verified absent. Restart provisioning with fresh ephemeral resources after approval.

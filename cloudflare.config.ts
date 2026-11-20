@@ -1,18 +1,19 @@
 import { bindings, defineConfig, triggers } from 'cf/config';
 import { readFileSync } from 'node:fs';
 
-export default defineConfig(({ mode, isPreview }) => {
+export default defineConfig(({ mode: requestedMode, isPreview }) => {
+  const mode = requestedMode === 'stage' ? 'staging' : requestedMode;
   if (isPreview) throw new Error('Preview deployments are disabled for this project.');
-  if (mode !== 'stage' && mode !== 'production') {
-    throw new Error('Use an explicit stage or production mode.');
+  if (mode !== 'staging' && mode !== 'production') {
+    throw new Error('Use an explicit staging or production mode.');
   }
   const resources = JSON.parse(readFileSync(new URL('./deploy/resources.json', import.meta.url), 'utf8'));
-  for (const target of ['stage', 'production']) {
+  for (const target of ['staging', 'production']) {
     if (!/^[a-f0-9]{32}$/i.test(resources[target]?.namespaceId ?? '')) {
       throw new Error(`Missing or invalid ${target} namespaceId in deploy/resources.json.`);
     }
   }
-  if (resources.stage.namespaceId.toLowerCase() === resources.production.namespaceId.toLowerCase()) {
+  if (resources.staging.namespaceId.toLowerCase() === resources.production.namespaceId.toLowerCase()) {
     throw new Error('Stage and production must use different KV namespaces.');
   }
   const production = mode === 'production';
@@ -20,7 +21,7 @@ export default defineConfig(({ mode, isPreview }) => {
   return {
     accountId: '3cd944aab212b5cb1b7066e32f17b426',
     worker: {
-      name: production ? 'github-profile-prod' : 'github-profile-stage',
+      name: target.worker,
       entrypoint: 'src/index.mjs',
       // Keep local verification and deployment on the pinned workerd's supported date.
       compatibilityDate: '2026-10-13',

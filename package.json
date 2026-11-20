@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "build:stage": "cf build --mode stage",
+    "build:staging": "cf build --mode staging",
+    "build:stage": "npm run build:staging",
     "build:production": "cf build --mode production"
   },
   "devDependencies": {

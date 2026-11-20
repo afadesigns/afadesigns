@@ -1,5 +1,15 @@
 # AFADesign GitHub profile — handoff
 
+## Staging name on 20 November 2026
+
+`github-profile-staging.afadesign.workers.dev` is the active staging host.
+Cloudflare renamed the existing Worker and its KV namespace. The Worker ID,
+deployment, module bytes and KV ID were verified after the move. The staging
+namespace contained zero keys. Its terminal SVG responds with 503 while it
+has no statistics. Three public HTTP checks matched the previous responses.
+Use the `staging` mode for future builds. Earlier evidence below uses the
+names that applied when those deployments ran.
+
 Updated: 2026-11-19 (Europe/Stockholm).
 Status: complete. Both GitHub service credentials have No expiration. Metadata-only renewal, full-census collection, the six-field 6/77/21 snapshot, HTTP behavior and the actual GitHub profile are verified. Only 0 * * * * is configured. Relay resources and receiver are cleaned up. Signed renewal commit 16cee40199fb536b7523477a9c1af7be610dbf4e was pushed, with signature, exact local/remote equality and a clean tree verified at 01:41:46.148332Z. No operational or implementation follow-up remains.
 Action: act_mwmkbck8_db6cd746c853.
