@@ -1,0 +1,71 @@
+{
+  "scope": "Owner-approved retirement of permanent github-profile-staging and its exclusive test KV; production preserved.",
+  "account_id": "3cd944aab212b5cb1b7066e32f17b426",
+  "precheck_at_utc": "2026-11-26T21:38:22.662Z",
+  "target_worker": "github-profile-staging",
+  "target_old_deployment": "d1ae76a0-75f8-4725-bf2d-e5a2d31498ad",
+  "target_old_version": "501aacb5-c683-462a-9af4-fb3160d2b118",
+  "target_kv_namespace": "d776df49e58643fa873772ec53fa53ae",
+  "precheck_inbound_references": [],
+  "worker_delete": {
+    "at_utc": "2026-11-26T21:38:41.988Z",
+    "force_used": false,
+    "success": true,
+    "returned_resource_id": "0b29ddf46f3d47d092e8ce34163e2d28"
+  },
+  "kv_delete": {
+    "at_utc": "2026-11-26T21:38:49.058Z",
+    "success": true
+  },
+  "verification": {
+    "at_utc": "2026-11-26T21:39:16.629Z",
+    "worker_absent": true,
+    "kv_namespace_absent": true,
+    "worker_count_before": 14,
+    "worker_count_after": 13,
+    "other_worker_names_unchanged": true,
+    "prod_settings_unchanged": true,
+    "prod_deployment_unchanged": true,
+    "prod_schedules_unchanged": true,
+    "prod_namespace_unchanged": true,
+    "prod_domains_unchanged": true
+  },
+  "production_preserved": {
+    "worker": "github-profile-prod",
+    "deployment_id": "d38bbfef-0aa6-4579-ba53-b613db057016",
+    "version_id": "9e40f9ae-5913-468b-b229-3815ae15d502",
+    "traffic_percentage": 100,
+    "kv_namespace": "aeae71f12c784fc7826ea2cf6c1c2474",
+    "cron": "0 * * * *",
+    "refresh_enabled": true
+  },
+  "http_verification": {
+    "evidence": "Desktop Commander call 96459675-89ef-46bd-b187-8474535b1493; process 2905023 completed exit 0",
+    "url": "https://github-profile-prod.afadesign.workers.dev/terminal.svg",
+    "get": 200,
+    "head": 200,
+    "content_type": "image/svg+xml; charset=utf-8",
+    "get_contains_svg": true,
+    "body_sha256": "81eb9e0f6eb954d748a97caaaf3f5c1e7027beb78ae0f7f390dd9760acd35a3e"
+  },
+  "repository_verification": {
+    "status": "passed",
+    "build_job_id": "66fbd219-28aa-48ef-8a72-81b090466785",
+    "test_job_id": "84f3fe74-53d1-44ec-8843-0bd05058fe5b",
+    "test_completed_at_utc": "2026-11-26T21:45:21.905Z",
+    "tests": 132,
+    "passed": 132,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "production_configuration_identical_before_after": true,
+    "compiled_module_sha256": "f874cbfb8fe8d01c77054b665bc9c90373caaf463751cfd65cb2d8c6fa599f2c",
+    "compiled_module_matches_existing_release": true,
+    "compiled_config_sha256": "8fde1fa2973be3ff6c9b8c44f06480729bde7f7c75fbb844fac0fba1c58c4e7d",
+    "source_base_commit": "5f3a8ce9b37fe6f58aed233aa7c93768f1b4ee8b",
+    "config_sha256": "859f7b199259eb11e15ecc87179a90ff2cc85a9858f71e02245e20f6ccd8884b",
+    "test_sha256": "02abcf7cf4a8c4b6c7378dbec4ae0731c92df230609bbaca99c31b350c360563",
+    "production_redeployed": false,
+    "temporary_runtime_fixture_removed": true
+  }
+}

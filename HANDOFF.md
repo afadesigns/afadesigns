@@ -1,5 +1,16 @@
 # AFADesign GitHub profile — handoff
 
+## Permanent staging retired — 26 November 2026
+
+The owner explicitly approved deleting `github-profile-staging` and its separate test resources after evaluation. The live README uses only `github-profile-prod`.
+
+- Cloudflare deletion and authoritative readback are complete: the staging Worker and its exclusive KV are absent; all 13 remaining Workers and production settings, deployment, hourly schedule and storage are preserved. Receipt: `deploy/verification-2026-11-26-staging-retirement.json`.
+- Production SVG GET and HEAD both returned HTTP 200 after deletion.
+- Repository cleanup removes staging modes, aliases, build scripts and resource registration; production configuration is retained. Permanent staging is no longer a release requirement for this profile project. Isolated synthetic runtime/provisioning tests remain.
+- Validation complete: production configuration before/after is exactly equal; production build and the full compiled-runtime suite passed (132 tests, 0 failures, 0 skips). The compiled module remains `f874cbfb8fe8d01c77054b665bc9c90373caaf463751cfd65cb2d8c6fa599f2c`, identical to the existing release. Build job `66fbd219-28aa-48ef-8a72-81b090466785`; test job `84f3fe74-53d1-44ec-8843-0bd05058fe5b`. No production redeployment was needed. The new configuration regressions are included in normal `npm test`.
+- Git checkpoint: the scoped cleanup is prepared on the existing branch. Verify the signed commit and remote publication status before claiming repository publication. The temporary compiled-runtime fixture has been removed.
+- Starting state: clean `dev/staging-worker-name` at `5f3a8ce9b37fe6f58aed233aa7c93768f1b4ee8b`, with the prior rename commit preserved. No other worktree was present. Historical stage receipts below remain historical evidence.
+
 ## Staging name on 20 November 2026
 
 `github-profile-staging.afadesign.workers.dev` is the active staging host.

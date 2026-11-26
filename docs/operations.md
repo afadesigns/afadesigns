@@ -20,14 +20,20 @@ layout, links, animation, and framework text remain unchanged.
 
 | Mode | Worker | Data | Refresh | GitHub secret |
 | --- | --- | --- | --- | --- |
-| `staging` | `github-profile-staging` | Synthetic aggregates in separate KV | Disabled, no cron | Absent |
 | `production` | `github-profile-prod` | Live aggregates | Hourly | Both read-only credentials required |
 
-`deploy/resources.json` must contain top-level `staging` and `production` objects,
-each with a `namespaceId` for its existing KV namespace. The configuration rejects
-missing, malformed, or shared namespace IDs. IDs are configuration, not secrets.
-Only these two modes are accepted; preview deployments and preview URLs are
-disabled. The Vite plugin has remote bindings disabled and serves no static assets.
+`deploy/resources.json` contains only the account and the `production` resource.
+The production Worker name is fixed to `github-profile-prod`, with its existing KV
+namespace. Missing or malformed production namespace IDs are rejected. IDs are
+configuration, not secrets. Only explicit `production` mode is accepted; the old
+`stage` and `staging` modes and preview deployments are rejected. The Vite plugin
+has remote bindings disabled and serves no static assets.
+
+The owner retired permanent staging on 2026-11-26. Its Worker and exclusive KV
+were deleted and production was verified unchanged. Use isolated synthetic
+workerd tests for this profile project; do not recreate a permanent staging
+resource. Historical stage receipts remain as dated evidence. The disposable
+credential-transfer relay and its cleanup procedure are separate and remain valid.
 
 ## Credentials and release
 
@@ -138,16 +144,16 @@ Run the focused tests and build explicitly for the intended environment:
 
 ```sh
 npm test
-npm run build:staging
 npm run build:production
 PROFILE_WORKER_ARTIFACT=/absolute/path/to/frozen/bundle/index.js npm test
 ```
 
-Use the pinned `cf` CLI and the same reviewed source revision for both builds.
-Review the build's Worker name, KV binding, secret declaration, and cron before
-deploying. Validate stage with synthetic aggregates, then deploy production and
-wait for its first successful scheduled refresh, or use an authenticated internal
-initialization procedure. There is no public refresh endpoint.
+Use the pinned `cf` CLI and the reviewed source revision for the production build.
+Run the complete suite against its frozen compiled artifact with isolated workerd
+storage and synthetic outbound traffic. Review the build's Worker name, KV binding,
+secret declarations and cron before deploying. For an application release, deploy
+production only after this gate passes, then verify its actual scheduled refresh
+and public endpoint. There is no public refresh endpoint.
 
 Before pointing the profile README at the production `/terminal.svg` URL, verify
 the production aggregate counts, successful cron execution, absence of private
